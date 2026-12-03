@@ -4,7 +4,9 @@
 // One rolling digest issue per ISO week, updated in place, plus a decision
 // issue only for four conditions: a visibility flip to public, a release with
 // no publishable summary, timeline drift over 30 days, or a disagreement with
-// RELEASES.md. A project whose refresh failed gets a sync:broken issue.
+// RELEASES.md. A release counts as summarised when metadata/timeline.json has
+// an entry for the project whose resolved text contains the release tag.
+// A project whose refresh failed gets a sync:broken issue.
 //
 // Dedupe is the ledger at metadata/state/sync-ledger.json, never an issue
 // search. A key that disappears is closed only after it stays resolved on two
@@ -45,6 +47,8 @@ import assert from 'node:assert'
 
 const REPORT = 'metadata/sync-report.json'
 const LEDGER = 'metadata/state/sync-ledger.json'
+const TIMELINE = 'metadata/timeline.json'
+const PROJECTS = 'metadata/projects.json'
 const BRANCH = 'status/facts'
 const DRIFT_LIMIT_DAYS = 30
 
@@ -71,6 +75,18 @@ interface ProjectReport {
 interface SyncReport {
   generatedAt?: string
   projects?: ProjectReport[]
+}
+
+interface ProjectFact {
+  id: string
+  name?: string
+  version?: string
+  [key: string]: unknown
+}
+
+interface TimelineEntry {
+  title?: string
+  summary?: string
 }
 
 type LedgerState = 'open' | 'resolving' | 'closed'
@@ -157,6 +173,47 @@ function driftDays(change: Change): number {
 
 function hasSummary(change: Change): boolean {
   return text(change.summary).trim() !== ''
+}
+
+function resolveFactTokens(value: string, projects: ProjectFact[]): string {
+  return value.replace(/\{\{([a-z0-9-]+)\.([a-zA-Z]+)\}\}/g, (_, id: string, field: string) => {
+    const project = projects.find((item) => item.id === id)
+    const fact = project?.[field]
+    return fact === undefined || fact === null ? '' : String(fact)
+  })
+}
+
+function tagNeedles(tag: string): string[] {
+  const value = text(tag).trim().toLowerCase()
+  if (value === '' || value === 'unknown') return []
+  const needles = [value]
+  const bare = value.replace(/^v/, '')
+  if (bare !== value && bare.includes('.')) needles.push(bare)
+  return needles.filter((needle) => needle.length >= 3)
+}
+
+function timelineTextCovers(
+  entries: TimelineEntry[],
+  projects: ProjectFact[],
+  projectId: string,
+  tag: string,
+): boolean {
+  const needles = tagNeedles(tag)
+  if (needles.length === 0) return false
+  const project = projects.find((item) => item.id === projectId)
+  const name = text(project?.name ?? projectId).toLowerCase()
+  const id = projectId.toLowerCase()
+  return entries.some((entry) => {
+    const body = resolveFactTokens(`${text(entry.title)} ${text(entry.summary)}`, projects).toLowerCase()
+    return needles.some((needle) => body.includes(needle)) && (body.includes(name) || body.includes(id))
+  })
+}
+
+function timelineCovers(projectId: string, tag: string): boolean {
+  if (!existsSync(TIMELINE) || !existsSync(PROJECTS)) return false
+  const entries = loadJson<{ entries?: TimelineEntry[] }>(TIMELINE).entries ?? []
+  const projects = loadJson<{ projects?: ProjectFact[] }>(PROJECTS).projects ?? []
+  return timelineTextCovers(entries, projects, projectId, tag)
 }
 
 function isPublished(project: ProjectReport): boolean {
@@ -319,7 +376,7 @@ function reconcile(
         }
       }
 
-      if (change.kind === 'release' && !hasSummary(change)) {
+      if (change.kind === 'release' && !hasSummary(change) && !timelineCovers(project.id, tagOf(change))) {
         add(
           `${project.id}:release:${tagOf(change)}`,
           project,
@@ -522,6 +579,15 @@ function selfTest(): void {
   const fixture = loadJson<SyncReport>(fixturePath)
   assert.strictEqual(fixture.projects?.length, 1)
   assert.strictEqual(fixture.projects?.[0].changes?.[0].kind, 'release')
+
+  const timelineProjects = [{ id: 'x', name: 'X', version: 'v2.0' }]
+  const timelineEntries = [{ title: 'X - public, {{x.version}}', summary: 'Shipped.' }]
+  assert.strictEqual(timelineTextCovers(timelineEntries, timelineProjects, 'x', 'v2.0'), true)
+  assert.strictEqual(timelineTextCovers(timelineEntries, timelineProjects, 'x', 'v3.0'), false)
+  assert.strictEqual(
+    timelineTextCovers([{ title: 'Y - {{y.version}}' }], [{ id: 'y', name: 'Y', version: 'v2.0' }], 'x', 'v2.0'),
+    false,
+  )
 
   const now = new Date('2026-12-03T13:00:00Z')
   const week = isoWeek(now)

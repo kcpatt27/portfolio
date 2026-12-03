@@ -12,7 +12,8 @@ issues in step with it. Issues only. No pull requests.
 - A decision issue only for four conditions. Labels: `sync`,
   `sync:needs-decision`, `project:<id>`. Target 0 to 2 per week.
   - visibility flips to `public`: key `<id>:visibility:<from>-to-<to>`
-  - a release has no publishable summary: key `<id>:release:<tag>`
+  - a release has no publishable summary in the report or in
+    `metadata/timeline.json`: key `<id>:release:<tag>`
   - timeline drift over 30 days: key `<id>:timeline:<tag>`
   - release facts disagree with `RELEASES.md`: key `<id>:release:<tag>`
 - A broken issue when the report carries a non-empty `error` for a project.
