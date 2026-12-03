@@ -2,7 +2,7 @@
   "entries": [
     {
       "when": "2026 · December",
-      "title": "Portfolio - decision log",
+      "title": "This site - decision log",
       "href": "index.html#decisions",
       "summary": "Added a selected-decisions section drawn from an append-only ADR log: a deterministic merge gate, a superseded identity decision, and a rejected hosted music model.",
       "status": "Live"
