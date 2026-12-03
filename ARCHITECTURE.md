@@ -86,6 +86,7 @@ The pipeline is intentionally copy-based, not symlink-based. Earlier symlinks br
 - `.github/workflows/ci.yml` - on push/PR: install, render check, publish gate, build, HTML validation, local links.
 - `.github/workflows/pages.yml` - on push to `main`: upload the repository root as the Pages artifact, deploy with `actions/deploy-pages`.
 - `.github/workflows/smoke.yml` - scheduled live check of the deployed site.
+- `.github/workflows/detect.yml` - every six hours: detects project changes, syncs the digest and decision issues, and persists the ledger on `status/sync`.
 - `.github/workflows/refresh.yml` - weekly fact refresh from GitHub, PyPI, and npm; pushes `status/facts` and updates the tracking issue.
 
 Pages must stay on the Actions source. The legacy branch builder repeatedly cancelled its own deployments on this repository.
