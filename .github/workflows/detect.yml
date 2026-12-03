@@ -3,7 +3,9 @@
 # State lives on the `status/sync` branch, not on main:
 #   metadata/state/sync-ledger.json   issue dedupe and close state
 #   metadata/state/detect-state.json  watch-project baseline
-#   metadata/state/github-cache.json  ETag cache
+#
+# The ETag cache is local to the run and is not persisted. Keeping it on the
+# state branch made the branch change every six hours for no substantive reason.
 #
 # The state branch is separate on purpose. `status/facts` is force-pushed by the
 # weekly refresh, so a ledger committed there would be discarded.
@@ -40,7 +42,7 @@ jobs:
           mkdir -p metadata/state
           if git ls-remote --exit-code --heads origin status/sync >/dev/null 2>&1; then
             git fetch --depth=1 origin status/sync
-            for f in metadata/state/sync-ledger.json metadata/state/detect-state.json metadata/state/github-cache.json; do
+            for f in metadata/state/sync-ledger.json metadata/state/detect-state.json; do
               if git cat-file -e "FETCH_HEAD:$f" 2>/dev/null; then
                 git show "FETCH_HEAD:$f" > "$f"
               fi
@@ -58,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           cp metadata/state/sync-ledger.json "$RUNNER_TEMP/sync-ledger.json"
-          for f in detect-state.json github-cache.json; do
+          for f in detect-state.json; do
             if [ -f "metadata/state/$f" ]; then
               cp "metadata/state/$f" "$RUNNER_TEMP/$f"
             fi
@@ -76,18 +78,18 @@ jobs:
 
           mkdir -p "$state/metadata/state"
           cp "$RUNNER_TEMP/sync-ledger.json" "$state/metadata/state/sync-ledger.json"
-          for f in detect-state.json github-cache.json; do
+          for f in detect-state.json; do
             if [ -f "$RUNNER_TEMP/$f" ]; then
               cp "$RUNNER_TEMP/$f" "$state/metadata/state/$f"
             fi
           done
 
+          if [ -f "$state/metadata/state/github-cache.json" ]; then
+            git -C "$state" rm -f metadata/state/github-cache.json
+          fi
           git -C "$state" add -f metadata/state/sync-ledger.json
           if [ -f "$state/metadata/state/detect-state.json" ]; then
             git -C "$state" add -f metadata/state/detect-state.json
-          fi
-          if [ -f "$state/metadata/state/github-cache.json" ]; then
-            git -C "$state" add -f metadata/state/github-cache.json
           fi
           if git -C "$state" diff --cached --quiet; then
             echo "No sync state changes."

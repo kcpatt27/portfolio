@@ -10,7 +10,7 @@
 // An API failure is reported as status "error"; it is never folded into
 // "unchanged".
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import assert from 'node:assert'
 import { flushCache, getJson, HttpError } from './lib/github.ts'
@@ -70,6 +70,14 @@ function readState(): Record<string, ObservedFacts> {
 }
 
 function writeState(state: Record<string, ObservedFacts>, updatedAt: string): void {
+  if (existsSync(STATE_PATH)) {
+    try {
+      const current = readJson<{ projects?: Record<string, ObservedFacts> }>(STATE_PATH)
+      if (JSON.stringify(current.projects ?? {}) === JSON.stringify(state)) return
+    } catch {
+      // A malformed state file is replaced below.
+    }
+  }
   mkdirSync(dirname(STATE_PATH), { recursive: true })
   writeFileSync(STATE_PATH, `${JSON.stringify({ version: 1, updatedAt, projects: state }, null, 2)}\n`)
 }

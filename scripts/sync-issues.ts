@@ -444,8 +444,10 @@ function reconcile(
   for (const [key, entry] of Object.entries(ledger.keys)) {
     const item = active.get(key)
     if (item) {
-      entry.lastSeen = stamp
+      // lastSeen is bookkeeping, not dedupe state. Updating it every run would
+      // push the state branch every six hours and surface a "recent push" banner.
       if (entry.state !== 'open') {
+        entry.lastSeen = stamp
         if (entry.issue !== null) {
           actions.push({ kind: 'reopen', key, number: entry.issue })
           if (!opts.dryRun) gh.reopenIssue(entry.issue)
