@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T19:35:59.412Z",
+  "projects": {
+    "vkeys": {
+      "repo": "kcpatt27/vkeys",
+      "visibility": "public",
+      "archived": false,
+      "release": "v0.1.0",
+      "tag": "v0.1.0",
+      "pypiVersion": "",
+      "npmVersion": "",
+      "npmDownloadsAllTime": null
+    },
+    "fixture-cad": {
+      "repo": "kcpatt27/fixture-cad",
+      "visibility": "public",
+      "archived": false,
+      "release": "v0.2.0",
+      "tag": "v0.2.0",
+      "pypiVersion": "0.2.0",
+      "npmVersion": "",
+      "npmDownloadsAllTime": null
+    },
+    "living-state-machine": {
+      "repo": "kcpatt27/living-state-machine",
+      "visibility": "public",
+      "archived": false,
+      "release": "",
+      "tag": "",
+      "pypiVersion": "",
+      "npmVersion": "",
+      "npmDownloadsAllTime": null
+    },
+    "mcp-weight": {
+      "repo": "kcpatt27/mcp-weight",
+      "visibility": "public",
+      "archived": false,
+      "release": "v0.2.0",
+      "tag": "v0.2.3",
+      "pypiVersion": "",
+      "npmVersion": "0.2.3",
+      "npmDownloadsAllTime": 1076
+    },
+    "eyewright": {
+      "repo": "eyewright/eyewright",
+      "visibility": "public",
+      "archived": false,
+      "release": "v0.4.1",
+      "tag": "v0.4.1",
+      "pypiVersion": "0.4.1",
+      "npmVersion": "",
+      "npmDownloadsAllTime": null
+    },
+    "ai-security-layer": {
+      "repo": "rflabs-ai/aisl",
+      "visibility": "public",
+      "archived": false,
+      "release": "v0.1.2",
+      "tag": "v0.1.2",
+      "pypiVersion": "",
+      "npmVersion": "0.1.2",
+      "npmDownloadsAllTime": 583
+    },
+    "sqwease": {
+      "repo": "kcpatt27/sqwease",
+      "visibility": "public",
+      "archived": false,
+      "release": "",
+      "tag": "",
+      "pypiVersion": "",
+      "npmVersion": "",
+      "npmDownloadsAllTime": null
+    }
+  }
+}
