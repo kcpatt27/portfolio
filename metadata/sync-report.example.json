@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-03T13:00:00Z",
+  "projects": [
+    {
+      "id": "x",
+      "name": "X",
+      "tier": "published",
+      "status": "changed",
+      "changes": [
+        {
+          "field": "release",
+          "kind": "release",
+          "from": "v1",
+          "to": "v2"
+        }
+      ],
+      "lastChecked": "2026-12-03T13:00:00Z",
+      "error": ""
+    }
+  ]
+}
