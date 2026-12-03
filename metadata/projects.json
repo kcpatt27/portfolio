@@ -94,12 +94,12 @@
       "statusOverride": "Published",
       "status": "Published",
       "statusNote": "",
-      "version": "v0.1.2",
+      "version": "v0.2.0",
       "visibility": "public",
-      "release": "v0.1.2",
+      "release": "v0.2.0",
       "pypiVersion": "",
-      "npmVersion": "0.1.2",
-      "npmDownloadsAllTime": null,
+      "npmVersion": "0.2.0",
+      "npmDownloadsAllTime": 583,
       "checked": "2026-12-03"
     },
     {
