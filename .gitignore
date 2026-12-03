@@ -45,5 +45,6 @@ node_modules/
 build/
 
 # Detection runtime output (generated, not source)
-metadata/state/
+metadata/state/detect-state.json
+metadata/state/github-cache.json
 metadata/sync-report.json
