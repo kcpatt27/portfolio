@@ -1,6 +1,27 @@
 {
   "entries": [
     {
+      "when": "2026 · December",
+      "title": "This site - decision log",
+      "href": "index.html#decisions",
+      "summary": "Added a selected-decisions section drawn from an append-only ADR log: a deterministic merge gate, a superseded identity decision, and a rejected hosted music model.",
+      "status": "Live"
+    },
+    {
+      "when": "2026 · November",
+      "title": "aiSL (AI Security Layer) - public, {{ai-security-layer.version}}",
+      "href": "https://github.com/rflabs-ai/aisl",
+      "summary": "A capability-gated execution layer where the model cannot grant itself authority. Policy evaluation, taint tracking, egress DLP, and a signed hash-chained audit log, documented as 46 security claims, 45 ADRs, and 879 tests. Published to npm as @kcpatt27/aisl.",
+      "status": "{{ai-security-layer.status}}"
+    },
+    {
+      "when": "2026 · November",
+      "title": "eyewright - {{eyewright.version}}",
+      "href": "work/eyewright.html",
+      "summary": "A local-first decision core published to PyPI. On a 600-case frozen holdout, the calibrated triple reached 88.9% acted accuracy at 22.5% coverage.",
+      "status": "{{eyewright.status}}"
+    },
+    {
       "when": "2026 · November",
       "title": "vkeys - public, {{vkeys.version}}",
       "href": "work/vkeys.html",
@@ -16,51 +37,37 @@
     },
     {
       "when": "2026 · October",
-      "title": "AI Security Layer (AISL) - agent execution runtime",
+      "title": "This site - rebuilt around an evidence register",
       "href": "",
-      "summary": "A capability-gated execution layer where the model cannot grant itself authority. Policy evaluation, taint tracking, egress DLP, and a signed hash-chained audit log, documented as 39 security claims, 32 ADRs, and 716 tests.",
-      "status": "{{ai-security-layer.status}}"
+      "summary": "Rebuilt the portfolio around an evidence register: a multi-page static site with project facts and a timeline. A March GitHub Pages failure caused by committed symlinks had already been fixed by replacing them with real files.",
+      "status": "Live"
     },
     {
       "when": "2026 · October",
-      "title": "eyewright - {{eyewright.version}}",
-      "href": "work/eyewright.html",
-      "summary": "A local-first decision core published to PyPI: a measured committee of local models behind one typed call. In a 2,000-decision replay, the selected policy reached 88.9% acted accuracy at 22.5% coverage.",
-      "status": "{{eyewright.status}}"
-    },
-    {
-      "when": "2026 · October",
-      "title": "mcp-weight - published to npm",
+      "title": "mcp-weight - published to npm, {{mcp-weight.version}}",
       "href": "work/mcp-weight.html",
-      "summary": "A read-only CLI that reports the context cost of MCP tool schemas across six clients. 517 downloads in its first month; a broken server stays a row instead of failing the scan.",
+      "summary": "A read-only CLI that reports the context cost of MCP tool schemas across six clients. 971 downloads in October 2026 and over 1,000 to date; a broken server stays a row instead of failing the scan.",
       "status": "{{mcp-weight.status}}"
     },
     {
       "when": "2026 · July",
       "title": "Living State Machine - research closure",
       "href": "work/living-state-machine.html",
-      "summary": "A local-first LLM memory system with six ablatable mechanisms, 1.000 vs 0.100 preference recall at matched budget, and 240+ tests. Paper in preparation.",
+      "summary": "A local-first LLM memory system with six ablatable mechanisms, 1.000 vs 0.100 preference recall at matched budget, and 240+ tests. Technical report draft published October 2026; arXiv cs.LG submission pending endorsement.",
       "status": "{{living-state-machine.status}}"
     },
     {
       "when": "2026 · June",
       "title": "allSoft - robot simulation validation",
       "href": "",
-      "summary": "A YAML-driven simulation-in-the-loop harness: PX4 SITL and Gazebo in Docker, MAVSDK missions, and JSON plus SQLite artifacts for regression comparison. 4/4 reference scenarios pass live.",
+      "summary": "A YAML-driven simulation-in-the-loop harness: PX4 SITL and Gazebo in Docker, MAVSDK missions, and JSON plus SQLite artifacts for regression comparison. 4/4 reference scenarios passed at close (June 2026).",
       "status": "{{allsoft.status}}"
     },
     {
-      "when": "2026 · March",
-      "title": "This site - rebuilt as a static project site",
-      "href": "",
-      "summary": "Moved from a single page to a multi-page static site with a config-driven content pipeline, then hardened after a GitHub Pages failure caused by committed symlinks.",
-      "status": "Live"
-    },
-    {
-      "when": "2025 · Published",
+      "when": "2026 · January",
       "title": "Developer guide - building software with AI",
-      "href": "",
-      "summary": "A 25,000-word tutorial on building software with AI coding assistants, with role-specific tracks and case studies drawn from production projects. The strongest technical-writing artifact in the portfolio.",
+      "href": "https://kcpatt27.github.io/cursor-developer-guide/",
+      "summary": "A 25,000-word tutorial on building software with AI coding assistants, with role-specific tracks and case studies drawn from production projects.",
       "status": "Published"
     }
   ]

@@ -65,8 +65,8 @@
       "release": "v0.2.0",
       "pypiVersion": "",
       "npmVersion": "0.2.3",
-      "npmDownloadsAllTime": 1023,
-      "checked": "2026-11-16"
+      "npmDownloadsAllTime": 1076,
+      "checked": "2026-12-03"
     },
     {
       "id": "eyewright",
@@ -78,29 +78,29 @@
       "status": "Published",
       "statusNote": "",
       "version": "v0.4.1",
-      "visibility": "unavailable",
-      "release": "",
+      "visibility": "public",
+      "release": "v0.4.1",
       "pypiVersion": "0.4.1",
       "npmVersion": "",
       "npmDownloadsAllTime": null,
-      "checked": "2026-11-14"
+      "checked": "2026-12-03"
     },
     {
       "id": "ai-security-layer",
-      "name": "AI Security Layer",
-      "repo": "",
+      "name": "aiSL (AI Security Layer)",
+      "repo": "rflabs-ai/aisl",
       "pypi": "",
-      "npm": "",
-      "statusOverride": "Private",
-      "status": "Private",
+      "npm": "@kcpatt27/aisl",
+      "statusOverride": "Published",
+      "status": "Published",
       "statusNote": "",
-      "version": "",
-      "visibility": "",
-      "release": "",
+      "version": "v0.1.2",
+      "visibility": "public",
+      "release": "v0.1.2",
       "pypiVersion": "",
-      "npmVersion": "",
+      "npmVersion": "0.1.2",
       "npmDownloadsAllTime": null,
-      "checked": "2026-11-14"
+      "checked": "2026-12-03"
     },
     {
       "id": "allsoft",
@@ -108,8 +108,8 @@
       "repo": "",
       "pypi": "",
       "npm": "",
-      "statusOverride": "Private",
-      "status": "Private",
+      "statusOverride": "Archived",
+      "status": "Archived",
       "statusNote": "",
       "version": "",
       "visibility": "",
@@ -117,7 +117,7 @@
       "pypiVersion": "",
       "npmVersion": "",
       "npmDownloadsAllTime": null,
-      "checked": "2026-11-14"
+      "checked": "2026-12-03"
     }
   ]
 }
