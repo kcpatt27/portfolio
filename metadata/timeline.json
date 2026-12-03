@@ -2,17 +2,17 @@
   "entries": [
     {
       "when": "2026 · December",
+      "title": "aiSL (AI Security Layer) - public, {{ai-security-layer.version}}",
+      "href": "https://github.com/rflabs-ai/aisl",
+      "summary": "A capability-gated execution layer where the model cannot grant itself authority. Policy evaluation, taint tracking, egress DLP, and a signed hash-chained audit log, documented as 46 security claims, 46 ADRs, and 933 tests. The v0.2.0 release signs its manifest with Ed25519 and ML-DSA-87. Published to npm as @kcpatt27/aisl.",
+      "status": "{{ai-security-layer.status}}"
+    },
+    {
+      "when": "2026 · December",
       "title": "This site - decision log",
       "href": "index.html#decisions",
       "summary": "Added a selected-decisions section drawn from an append-only ADR log: a deterministic merge gate, a superseded identity decision, and a rejected hosted music model.",
       "status": "Live"
-    },
-    {
-      "when": "2026 · November",
-      "title": "aiSL (AI Security Layer) - public, {{ai-security-layer.version}}",
-      "href": "https://github.com/rflabs-ai/aisl",
-      "summary": "A capability-gated execution layer where the model cannot grant itself authority. Policy evaluation, taint tracking, egress DLP, and a signed hash-chained audit log, documented as 46 security claims, 45 ADRs, and 879 tests. Published to npm as @kcpatt27/aisl.",
-      "status": "{{ai-security-layer.status}}"
     },
     {
       "when": "2026 · November",
