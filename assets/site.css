@@ -533,6 +533,27 @@
 
   .status { margin: 4px 0 0; text-align: right; }
 
+  .record-meta {
+    flex: 1 0 100%;
+    margin-top: 6px;
+  }
+
+  .record-stack {
+    display: inline;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+
+  .record-status {
+    display: inline;
+    margin: 0 0 0 10px;
+    text-align: left;
+  }
+
   .status-k {
     display: block;
     margin-bottom: 7px;
@@ -562,6 +583,34 @@
 
   .status--archived .status-v { color: var(--clay); }
 
+  .record-status .status-dot {
+    position: relative;
+    box-shadow: 0 0 5px color-mix(in srgb, currentColor 55%, transparent);
+  }
+
+  .record-status .status-dot::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, currentColor 42%, transparent) 0%, transparent 68%);
+    opacity: 0.32;
+    pointer-events: none;
+  }
+
+  body:has([data-motion-toggle][aria-pressed="true"]) .record-status .status-dot::after {
+    animation: status-breathe 6s ease-in-out infinite;
+  }
+
+  @keyframes status-breathe {
+    0%, 100% { opacity: 0.32; transform: scale(0.84); }
+    50% { opacity: 0.78; transform: scale(1.22); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .record-status .status-dot::after { animation: none; }
+  }
+
   .desc {
     max-width: 66ch;
     margin: 18px 0 0;
@@ -587,6 +636,7 @@
   }
 
   .caption-v {
+    max-width: 66ch;
     color: var(--muted);
     font-family: var(--serif);
     font-size: 0.98rem;
@@ -660,6 +710,8 @@
   }
 
   .log li:last-child { border-bottom: 1px solid var(--rule-soft); }
+
+  .decisions-log li { grid-template-columns: 250px minmax(0, 1fr); }
 
   .log .when {
     padding-top: 2px;
@@ -837,6 +889,9 @@
     .row + .row > .body { border-top: 0; }
     .row + .row > .body::before { display: none; }
     .row + .row { border-top: 1px solid var(--rule-soft); }
+    .decisions-log li { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+    .record-stack { margin-right: 6px; }
+    .record-status { margin-left: 0; }
     .row--hero .body { padding-top: 12px; }
     .hero-proof { grid-template-columns: minmax(0, 1fr); }
     .hero-proof a + a { border-left: 0; padding-left: 0; }
@@ -932,6 +987,10 @@
 #work > .body {
   padding-top: clamp(26px, 3.4vw, 38px);
   padding-bottom: clamp(16px, 2.2vw, 24px);
+}
+
+#decisions > .body {
+  padding-top: clamp(26px, 3.4vw, 38px);
 }
 
 .record .margin.accession {
@@ -1291,3 +1350,7 @@
   pointer-events: none;
 }
 .has-contour-motion { animation: none !important; }
+
+#decisions { scroll-margin-top: 96px; }
+
+h3[id] { scroll-margin-top: 96px; }
