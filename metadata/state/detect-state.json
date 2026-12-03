@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T19:35:59.412Z",
+  "updatedAt": "2026-12-03T21:38:22.922Z",
   "projects": {
     "vkeys": {
       "repo": "kcpatt27/vkeys",
@@ -56,10 +56,10 @@
       "repo": "rflabs-ai/aisl",
       "visibility": "public",
       "archived": false,
-      "release": "v0.1.2",
-      "tag": "v0.1.2",
+      "release": "v0.2.0",
+      "tag": "v0.2.0",
       "pypiVersion": "",
-      "npmVersion": "0.1.2",
+      "npmVersion": "0.2.0",
       "npmDownloadsAllTime": 583
     },
     "sqwease": {

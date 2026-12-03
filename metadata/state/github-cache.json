@@ -1,7 +1,7 @@
 {
   "https://api.github.com/repos/kcpatt27/vkeys": {
-    "etag": "W/\"7ffd26a22db61f844103f744e565dfb70672c0e6ea7da379ccb88a7baf28633c\"",
-    "fetchedAt": "2026-12-03T19:35:59.766Z",
+    "etag": "W/\"352b7e1a440778d35876c26e7fa764da179a1f6e1ee83d09906835d07909476a\"",
+    "fetchedAt": "2026-12-03T21:38:23.373Z",
     "data": {
       "id": 1437790028,
       "node_id": "R_kgDOVbLvTA",
@@ -129,8 +129,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/vkeys/releases/latest": {
-    "etag": "W/\"c549815c74dce8a6ddd6f36dabaae37b432f60c9b26a5db926002b4873f5ceec\"",
-    "fetchedAt": "2026-12-03T19:35:59.920Z",
+    "etag": "W/\"49f1497ce42d02060193d8af91757dda965432a3f2e8c12bd1e384d64e1db207\"",
+    "fetchedAt": "2026-12-03T21:38:23.565Z",
     "data": {
       "url": "https://api.github.com/repos/kcpatt27/vkeys/releases/442205615",
       "assets_url": "https://api.github.com/repos/kcpatt27/vkeys/releases/442205615/assets",
@@ -608,8 +608,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/vkeys/tags?per_page=1": {
-    "etag": "W/\"dcecdf8b5333576a9280a055248d8e90cebe64dd2ba6b8ba1fd9c254dd93a3fa\"",
-    "fetchedAt": "2026-12-03T19:36:00.152Z",
+    "etag": "W/\"eaea3b2ce5adbcc39baace9275556bcaa28ee74dc2d4bfd4c4da3fc4f921c23f\"",
+    "fetchedAt": "2026-12-03T21:38:23.798Z",
     "data": [
       {
         "name": "v0.1.0",
@@ -624,8 +624,8 @@
     ]
   },
   "https://api.github.com/repos/kcpatt27/fixture-cad": {
-    "etag": "W/\"d102943e25ba0f38d90e4e1c67501ff1e54970eed2b3104a516b3e0726c114b5\"",
-    "fetchedAt": "2026-12-03T19:36:00.511Z",
+    "etag": "W/\"0a583b48c654aa46c7aaee5a687783fd4cacc66383c9a4e7038b28cc3a4d2614\"",
+    "fetchedAt": "2026-12-03T21:38:24.134Z",
     "data": {
       "id": 1444203296,
       "node_id": "R_kgDOVhTLIA",
@@ -763,8 +763,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/fixture-cad/releases/latest": {
-    "etag": "W/\"472d226813c9da0e9487b14acd31f5c48bcf22c45e8b472374ef062208bd1c1f\"",
-    "fetchedAt": "2026-12-03T19:36:00.646Z",
+    "etag": "W/\"fb0e7c9838bc5a9f9f9621fca5fea08c7881845448953ebeb1ff1dd42642288b\"",
+    "fetchedAt": "2026-12-03T21:38:24.281Z",
     "data": {
       "url": "https://api.github.com/repos/kcpatt27/fixture-cad/releases/436664589",
       "assets_url": "https://api.github.com/repos/kcpatt27/fixture-cad/releases/436664589/assets",
@@ -846,8 +846,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/fixture-cad/tags?per_page=1": {
-    "etag": "W/\"fd96d1e38589fd84844680d815015f6527629649362ffeb942d0bbb79c435ded\"",
-    "fetchedAt": "2026-12-03T19:36:00.917Z",
+    "etag": "W/\"4bbc8f24f3a30eb0a3f26d16ba920b896237e89e30ae89da2771e739f9d06cf6\"",
+    "fetchedAt": "2026-12-03T21:38:24.526Z",
     "data": [
       {
         "name": "v0.2.0",
@@ -1023,8 +1023,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/living-state-machine": {
-    "etag": "W/\"bf4e55c27eda4a20bc2f236e6809540f749960503e1f1144d7f1032dba944747\"",
-    "fetchedAt": "2026-12-03T19:36:01.225Z",
+    "etag": "W/\"f5540255446ac40f5a9be719f9d1740c725a2811455cf08e33e7c12bdc643a82\"",
+    "fetchedAt": "2026-12-03T21:38:24.923Z",
     "data": {
       "id": 1262396752,
       "node_id": "R_kgDOSz6lUA",
@@ -1146,13 +1146,13 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/living-state-machine/tags?per_page=1": {
-    "etag": "\"27a0a115c14a540514ee7847652bf1dfc0749d541dd81763e278ad8cc37481ef\"",
-    "fetchedAt": "2026-12-03T19:36:01.750Z",
+    "etag": "\"4558ab7f08c055c82914f1c114e2337cdbde9fd9d563225a81713b0767f0d1e1\"",
+    "fetchedAt": "2026-12-03T21:38:25.574Z",
     "data": []
   },
   "https://api.github.com/repos/kcpatt27/mcp-weight": {
-    "etag": "W/\"8a4aaad282b45dab62ee6461f7c9336f293a1cec558ead949472944c8059767a\"",
-    "fetchedAt": "2026-12-03T19:36:02.048Z",
+    "etag": "W/\"e2646cf0dce1efa8ec5ce6d92a583a5e1c3c1e087298de110df962f164b6dfad\"",
+    "fetchedAt": "2026-12-03T21:38:25.878Z",
     "data": {
       "id": 1411969367,
       "node_id": "R_kgDOVCjxVw",
@@ -1274,8 +1274,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/mcp-weight/releases/latest": {
-    "etag": "W/\"5245ad75adec9a46e9a9a47b5da573d2bc29f10f8472a3fb15f3fdd5ee1907ff\"",
-    "fetchedAt": "2026-12-03T19:36:02.193Z",
+    "etag": "W/\"8502db902ab11766a9ca9a03bef6093c2cea463a32ef5e646f3fac01da61cd69\"",
+    "fetchedAt": "2026-12-03T21:38:26.017Z",
     "data": {
       "url": "https://api.github.com/repos/kcpatt27/mcp-weight/releases/408425751",
       "assets_url": "https://api.github.com/repos/kcpatt27/mcp-weight/releases/408425751/assets",
@@ -1320,8 +1320,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/mcp-weight/tags?per_page=1": {
-    "etag": "W/\"c567b9f37831f72711af9d2dedf8c139d9ff3d1ca7ef8aae07399396c8ce1e4e\"",
-    "fetchedAt": "2026-12-03T19:36:02.424Z",
+    "etag": "W/\"cffd202fd305b4e99b6574509fc381c416f2143f4abd7d3be0023bceb3ce3a50\"",
+    "fetchedAt": "2026-12-03T21:38:26.233Z",
     "data": [
       {
         "name": "v0.2.3",
@@ -1336,8 +1336,8 @@
     ]
   },
   "https://api.github.com/repos/eyewright/eyewright": {
-    "etag": "W/\"f07d94840fa908a7cf340884ab2c1ce9f713823370f025e2686a01b2714c5916\"",
-    "fetchedAt": "2026-12-03T19:36:03.013Z",
+    "etag": "W/\"6d607c2556696005d31c1bfc1ce569332c6827207d655a3e28fc9c27f3cffa83\"",
+    "fetchedAt": "2026-12-03T21:38:35.194Z",
     "data": {
       "id": 1412463342,
       "node_id": "R_kgDOVDB67g",
@@ -1488,8 +1488,8 @@
     }
   },
   "https://api.github.com/repos/eyewright/eyewright/releases/latest": {
-    "etag": "W/\"741d1b5fe0416fbb3d3d551b917e66a76464e9bcfe06243a6896c0a23416ae87\"",
-    "fetchedAt": "2026-12-03T19:36:03.155Z",
+    "etag": "W/\"c4682bcf7170c78056e597c26e14b293f3823a1fc28ee7eb43218e696ecd3c7a\"",
+    "fetchedAt": "2026-12-03T21:38:35.339Z",
     "data": {
       "url": "https://api.github.com/repos/eyewright/eyewright/releases/448902035",
       "assets_url": "https://api.github.com/repos/eyewright/eyewright/releases/448902035/assets",
@@ -1534,8 +1534,8 @@
     }
   },
   "https://api.github.com/repos/eyewright/eyewright/tags?per_page=1": {
-    "etag": "W/\"194aaf44183f23e41b4ecc6c40ad259ab85741038d06112e3ea900354d059c39\"",
-    "fetchedAt": "2026-12-03T19:36:03.380Z",
+    "etag": "W/\"16231f53dce80818b865e95501b006ba3dd5850da899e7f686a7b06e047501fd\"",
+    "fetchedAt": "2026-12-03T21:38:35.589Z",
     "data": [
       {
         "name": "v0.4.1",
@@ -1864,8 +1864,8 @@
     }
   },
   "https://api.github.com/repos/rflabs-ai/aisl": {
-    "etag": "W/\"fd87ce6d5b58bd8466d47f76c1eed396ed13fab4b140dc92c572e9fc963a309f\"",
-    "fetchedAt": "2026-12-03T19:36:03.737Z",
+    "etag": "W/\"0a23975dfb8c28c77d7574031f1769df7a359a50528b6f7924ff921ea20b2032\"",
+    "fetchedAt": "2026-12-03T21:38:36.015Z",
     "data": {
       "id": 1441917744,
       "node_id": "R_kgDOVfHrMA",
@@ -1935,13 +1935,13 @@
       "deployments_url": "https://api.github.com/repos/rflabs-ai/aisl/deployments",
       "created_at": "2026-11-01T14:45:29Z",
       "updated_at": "2026-11-24T23:05:30Z",
-      "pushed_at": "2026-11-25T13:51:43Z",
+      "pushed_at": "2026-12-03T21:32:32Z",
       "git_url": "git://github.com/rflabs-ai/aisl.git",
       "ssh_url": "git@github.com:rflabs-ai/aisl.git",
       "clone_url": "https://github.com/rflabs-ai/aisl.git",
       "svn_url": "https://github.com/rflabs-ai/aisl",
       "homepage": "",
-      "size": 4019,
+      "size": 4363,
       "stargazers_count": 1,
       "watchers_count": 1,
       "language": "TypeScript",
@@ -2021,14 +2021,14 @@
     }
   },
   "https://api.github.com/repos/rflabs-ai/aisl/releases/latest": {
-    "etag": "W/\"5306459cf28ded214a2f617e27e81084936dcc5335ecb072d6f6ed1abae41a22\"",
-    "fetchedAt": "2026-12-03T19:36:03.871Z",
+    "etag": "W/\"fcba3c0903008433a52bd4a340a50a5328e05deaa293347d31db33c9abf8106f\"",
+    "fetchedAt": "2026-12-03T21:38:36.209Z",
     "data": {
-      "url": "https://api.github.com/repos/rflabs-ai/aisl/releases/457581223",
-      "assets_url": "https://api.github.com/repos/rflabs-ai/aisl/releases/457581223/assets",
-      "upload_url": "https://uploads.github.com/repos/rflabs-ai/aisl/releases/457581223/assets{?name,label}",
-      "html_url": "https://github.com/rflabs-ai/aisl/releases/tag/v0.1.2",
-      "id": 457581223,
+      "url": "https://api.github.com/repos/rflabs-ai/aisl/releases/468301718",
+      "assets_url": "https://api.github.com/repos/rflabs-ai/aisl/releases/468301718/assets",
+      "upload_url": "https://uploads.github.com/repos/rflabs-ai/aisl/releases/468301718/assets{?name,label}",
+      "html_url": "https://github.com/rflabs-ai/aisl/releases/tag/v0.2.0",
+      "id": 468301718,
       "author": {
         "login": "kcpatt27",
         "id": 172802706,
@@ -2050,41 +2050,41 @@
         "user_view_type": "public",
         "site_admin": false
       },
-      "node_id": "RE_kwDOVfHrMM4bRiKn",
-      "tag_name": "v0.1.2",
+      "node_id": "RE_kwDOVfHrMM4b6beW",
+      "tag_name": "v0.2.0",
       "target_commitish": "main",
-      "name": "aiSL 0.1.2",
+      "name": "aiSL 0.2.0",
       "draft": false,
       "immutable": false,
       "prerelease": false,
-      "created_at": "2026-11-24T23:01:14Z",
-      "updated_at": "2026-11-25T02:35:10Z",
-      "published_at": "2026-11-25T02:35:10Z",
+      "created_at": "2026-12-03T19:43:18Z",
+      "updated_at": "2026-12-03T20:23:33Z",
+      "published_at": "2026-12-03T20:23:33Z",
       "assets": [],
-      "tarball_url": "https://api.github.com/repos/rflabs-ai/aisl/tarball/v0.1.2",
-      "zipball_url": "https://api.github.com/repos/rflabs-ai/aisl/zipball/v0.1.2",
-      "body": "# aiSL 0.1.2\r\n\r\nPatch release. No API change.\r\n\r\n## Fix\r\n\r\nThe offline evidence verifier rejected a valid bundle when an event carried a\r\nredacted `value: undefined` metadata field. The bundle exporter hashed the raw\r\nevent, turning that key into `\"value\": null`, while the event had been signed\r\nwith the key dropped. The exporter now builds every event from the same\r\nnormalized body used for hashing and signing, so the exported bundle verifies.\r\n\r\nReported as `seq 27: eventHash recomputation mismatch`. The demo now prints\r\n`offline verifier (no DB): VALID`.\r\n\r\n## Verified\r\n\r\n- 879 tests, 857 pass, 22 Postgres skips, 0 fail\r\n- 893 tests, 893 pass with a disposable Postgres 16, 0 skip\r\n- signed build manifest\r\n- CI green on Node 22 and 24\r\n\r\nInstall: `npm install -g @kcpatt27/aisl@0.1.2`\r\n"
+      "tarball_url": "https://api.github.com/repos/rflabs-ai/aisl/tarball/v0.2.0",
+      "zipball_url": "https://api.github.com/repos/rflabs-ai/aisl/zipball/v0.2.0",
+      "body": "# aiSL 0.2.0\n\nBreaking runtime and evidence-format release.\n\n## Changed\n\n- Node >= 24.18.0 is required for native ML-DSA-87 (OpenSSL 3.5). The CLI and server refuse an older runtime.\n- New v2 evidence anchors: portable bundles, checkpoints, build manifests, update descriptors, and rollback grants carry one `signatureSuite`, default `ed25519 + ml-dsa-87`. Every suite entry must verify.\n- The verifier floor is `AISL_REQUIRED_SIGNATURES` (default `ml-dsa-87`) and is independent of the artifact's own suite.\n- v1 artifacts are legacy: they verify only with `allowLegacy: true` plus an Ed25519 key. The default refuses.\n- Sidecars carry only signatures. v2 uses `.sig.json`; a malformed sidecar never falls back to `.sig`.\n- A v2 checkpoint digest binds the previous checkpoint's full signature set.\n- Per-event signatures remain Ed25519. The v2 bundle or checkpoint is the both-algorithm anchor; `AuditExport` remains Ed25519-only.\n\n## Signed\n\n- Build manifest `da4fead`, suite Ed25519 + ML-DSA-87. `build verify` passes on the tag.\n- npm: `@kcpatt27/aisl@0.2.0`.\n\n## Verified\n\n- 933 tests, 910 pass, 23 Postgres-mode skips without `DATABASE_URL`, 0 fail.\n- 947 tests, 947 pass with a disposable Postgres 16, 0 skip.\n- Demo, benchmark, pack, and a v2 build/update sign and verify round trip.\n- CI green on the `v0.2.0` tag and `main` (Node 24.18).\n\nInstall: `npm install -g @kcpatt27/aisl@0.2.0`\n"
     }
   },
   "https://api.github.com/repos/rflabs-ai/aisl/tags?per_page=1": {
-    "etag": "W/\"0286fdabbdd0007ac011244e1f6c963239735da84cd8e98663def81164a913ec\"",
-    "fetchedAt": "2026-12-03T19:36:04.034Z",
+    "etag": "W/\"6105f518d1c7143954244ce7b0910579b8b5a98445808717ea38bf19e2a53f9a\"",
+    "fetchedAt": "2026-12-03T21:38:36.524Z",
     "data": [
       {
-        "name": "v0.1.2",
-        "zipball_url": "https://api.github.com/repos/rflabs-ai/aisl/zipball/refs/tags/v0.1.2",
-        "tarball_url": "https://api.github.com/repos/rflabs-ai/aisl/tarball/refs/tags/v0.1.2",
+        "name": "v0.2.0",
+        "zipball_url": "https://api.github.com/repos/rflabs-ai/aisl/zipball/refs/tags/v0.2.0",
+        "tarball_url": "https://api.github.com/repos/rflabs-ai/aisl/tarball/refs/tags/v0.2.0",
         "commit": {
-          "sha": "aa904807a6b87600044045a6c32e5e9391b85c52",
-          "url": "https://api.github.com/repos/rflabs-ai/aisl/commits/aa904807a6b87600044045a6c32e5e9391b85c52"
+          "sha": "da4fead4e0c1ee6b88d7d2cd7f301629bfd90fdb",
+          "url": "https://api.github.com/repos/rflabs-ai/aisl/commits/da4fead4e0c1ee6b88d7d2cd7f301629bfd90fdb"
         },
-        "node_id": "REF_kwDOVfHrMLByZWZzL3RhZ3MvdjAuMS4y"
+        "node_id": "REF_kwDOVfHrMLByZWZzL3RhZ3MvdjAuMi4w"
       }
     ]
   },
   "https://api.github.com/repos/kcpatt27/sqwease": {
-    "etag": "W/\"a3617ccc149d92750e77f73de27b5d12ce853156f827c668a86e521f2624cdd3\"",
-    "fetchedAt": "2026-12-03T19:36:04.685Z",
+    "etag": "W/\"327730cb82f89f8164c407c63d0074c19e3b8b104bcd1b239b3ce1e65e6aa882\"",
+    "fetchedAt": "2026-12-03T21:38:37.031Z",
     "data": {
       "id": 1147332618,
       "node_id": "R_kgDORGLoCg",
@@ -2200,8 +2200,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/sqwease/tags?per_page=1": {
-    "etag": "\"27a0a115c14a540514ee7847652bf1dfc0749d541dd81763e278ad8cc37481ef\"",
-    "fetchedAt": "2026-12-03T19:36:05.116Z",
+    "etag": "\"4558ab7f08c055c82914f1c114e2337cdbde9fd9d563225a81713b0767f0d1e1\"",
+    "fetchedAt": "2026-12-03T21:38:37.536Z",
     "data": []
   }
 }
