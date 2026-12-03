@@ -116,16 +116,14 @@
     <div class="body">
       <div class="record-head">
         <h3 id="project-fixture-cad">Fixture</h3>
-        <p class="status status--live">
-          <span class="status-k">Status</span>
-          <span class="status-v"><span class="status-dot" aria-hidden="true"></span><span data-fact="fixture-cad.status">Live</span></span>
-        </p>
+        <div class="record-meta">
+          <p class="record-stack">Python &middot; FastAPI &middot; FreeCAD &middot; Blender</p>
+          <p class="record-status status--live">
+            <span class="status-v"><span class="status-dot" aria-hidden="true"></span><span data-fact="fixture-cad.status">Live</span></span>
+          </p>
+        </div>
       </div>
       <p class="desc">A local-first harness that drives FreeCAD and Blender through one JSON-schema tool contract. The model proposes named tools; the client confirms, executes, and undo-wraps them.</p>
-      <p class="caption">
-        <span class="caption-k">Stack</span>
-        <span class="caption-v">Python &middot; FastAPI &middot; FreeCAD &middot; Blender</span>
-      </p>
       <dl class="fields">
         <div class="field">
           <dt>Evidence</dt>
@@ -153,16 +151,14 @@
     <div class="body">
       <div class="record-head">
         <h3 id="project-living-state-machine">Living State Machine</h3>
-        <p class="status status--live">
-          <span class="status-k">Status</span>
-          <span class="status-v"><span class="status-dot" aria-hidden="true"></span><span data-fact="living-state-machine.status">Public</span> &middot; Preprint</span>
-        </p>
+        <div class="record-meta">
+          <p class="record-stack">Python &middot; FastAPI &middot; Ollama &middot; LanceDB</p>
+          <p class="record-status status--live">
+            <span class="status-v"><span class="status-dot" aria-hidden="true"></span><span data-fact="living-state-machine.status">Public</span> &middot; Preprint</span>
+          </p>
+        </div>
       </div>
       <p class="desc">A local-first LLM memory system with six ablatable mechanisms, a deterministic verifier, and a gated writer. The paper trail includes negative results and a reproducible multi-seed runner.</p>
-      <p class="caption">
-        <span class="caption-k">Stack</span>
-        <span class="caption-v">Python &middot; FastAPI &middot; Ollama &middot; LanceDB</span>
-      </p>
       <dl class="fields">
         <div class="field">
           <dt>Evidence</dt>
@@ -190,16 +186,14 @@
     <div class="body">
       <div class="record-head">
         <h3 id="project-mcp-weight">mcp-weight</h3>
-        <p class="status status--live">
-          <span class="status-k">Status</span>
-          <span class="status-v"><span class="status-dot" aria-hidden="true"></span><span data-fact="mcp-weight.status">Live</span></span>
-        </p>
+        <div class="record-meta">
+          <p class="record-stack">TypeScript &middot; MCP &middot; Node</p>
+          <p class="record-status status--live">
+            <span class="status-v"><span class="status-dot" aria-hidden="true"></span><span data-fact="mcp-weight.status">Live</span></span>
+          </p>
+        </div>
       </div>
       <p class="desc">A read-only CLI that finds the MCP servers your agents load and puts a token number on every tool schema - per tool, per server, per client, with provenance.</p>
-      <p class="caption">
-        <span class="caption-k">Stack</span>
-        <span class="caption-v">TypeScript · MCP · Node</span>
-      </p>
       <dl class="fields">
         <div class="field">
           <dt>Evidence</dt>
@@ -227,16 +221,14 @@
     <div class="body">
       <div class="record-head">
         <h3 id="project-vkeys">vkeys</h3>
-        <p class="status status--live">
-          <span class="status-k">Status</span>
-          <span class="status-v"><span class="status-dot" aria-hidden="true"></span><span data-fact="vkeys.status">Public</span> &middot; <span data-fact="vkeys.version">v0.1.0</span></span>
-        </p>
+        <div class="record-meta">
+          <p class="record-stack">Rust &middot; DPAPI &middot; XChaCha20-Poly1305</p>
+          <p class="record-status status--live">
+            <span class="status-v"><span class="status-dot" aria-hidden="true"></span><span data-fact="vkeys.status">Public</span> &middot; <span data-fact="vkeys.version">v0.1.0</span></span>
+          </p>
+        </div>
       </div>
       <p class="desc">A machine-wide key store where named profiles inject credentials into fixed commands. There is no get command: an agent can use a key but never print it.</p>
-      <p class="caption">
-        <span class="caption-k">Stack</span>
-        <span class="caption-v">Rust &middot; DPAPI &middot; XChaCha20-Poly1305</span>
-      </p>
       <dl class="fields">
         <div class="field">
           <dt>Evidence</dt>
@@ -256,10 +248,42 @@
     </div>
   </article>
 
+  <section class="row" id="decisions" aria-labelledby="decisions-title">
+    <div class="margin" aria-hidden="true">
+      <span class="k">Section</span>
+      <span class="n">02</span>
+    </div>
+    <div class="body">
+      <div class="section-head">
+        <h2 id="decisions-title">The decisions</h2>
+        <p class="section-note">Three records &middot; From 241 ADRs</p>
+      </div>
+      <p class="desc">The corpus keeps an append-only decision log: 241 Architecture Decision Records across 19 projects. Three earn a place here: one accepted and still constraining the code, one genuinely reversed, and one where the attractive alternative lost.</p>
+      <ol class="log decisions-log">
+        <li>
+          <span class="when">Accepted &middot; 2026-09-17</span>
+          <span class="what"><strong>Auto-merge only when the policy says so.</strong> The model cannot merge its own work. evaluateMergePolicy requires passing verification, a diff confined to the task's scope, no unrelated changes, and a clean target before the human gate is bypassed. The policy is deterministic and lives in project config, never in the model. <em>Rejected:</em> model-decided merges.</span>
+        </li>
+        <li>
+          <span class="when">Superseded &middot; ADR-006 to ADR-016</span>
+          <span class="what"><strong>Identity went from deferred to enforced.</strong> The first decision shipped principals as typed data and built no authentication, accepting that anyone who could construct a Principal could act as one. Once the authorization model stabilized, the reversal made OIDC with MFA structural: a single guard in authorize() rejects unauthenticated principals. <em>Rejected:</em> the no-auth position, explicitly superseded.</span>
+        </li>
+        <li>
+          <span class="when">Rejected &middot; 2026-11-15</span>
+          <span class="what"><strong>Wait, do not host the music model.</strong> The hosted path looked better on quality, but the free plan emits no downloadable file and the terms take a training license over submitted lyrics. A local MIT model produced a 45-second track, a MIDI file, and four stems for $0 marginal cost. <em>Rejected:</em> the hosted plan, on license terms and missing output rights.</span>
+        </li>
+      </ol>
+      <p class="caption">
+        <span class="caption-k">Pattern</span>
+        <span class="caption-v">The accepted side is a deterministic gate. The rejected side is an unbounded external dependency. Same rule in orchestration, security, and music.</span>
+      </p>
+    </div>
+  </section>
+
   <aside class="row note" aria-labelledby="note-heading">
     <div class="margin" aria-hidden="true">
       <span class="k">Field note</span>
-      <span class="n">02</span>
+      <span class="n">03</span>
     </div>
     <div class="body">
       <div class="section-head">
@@ -294,7 +318,7 @@
   <section class="row" aria-labelledby="record-title">
     <div class="margin" aria-hidden="true">
       <span class="k">Record</span>
-      <span class="n">03</span>
+      <span class="n">04</span>
     </div>
     <div class="body">
       <div class="section-head">
@@ -335,7 +359,7 @@
   <section class="row" aria-labelledby="direction-title">
     <div class="margin" aria-hidden="true">
       <span class="k">Direction</span>
-      <span class="n">04</span>
+      <span class="n">05</span>
     </div>
     <div class="body">
       <h2 id="direction-title" class="closing">From software that suggests to software that <em>acts.</em></h2>
