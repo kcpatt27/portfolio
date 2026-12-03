@@ -43,3 +43,8 @@ node_modules/
 
 # local helper scripts
 build/
+
+# Detection runtime output (generated, not source)
+metadata/state/detect-state.json
+metadata/state/github-cache.json
+metadata/sync-report.json

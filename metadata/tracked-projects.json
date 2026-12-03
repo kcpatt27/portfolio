@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "updated": "2026-12-03",
+  "note": "Human-owned tracked set for scripts/detect.ts. published = facts already rendered on the site from metadata/projects.json; watch = a real public surface worth detecting that the site does not publish yet; ignore = archived records and third-party remotes. Forks and third-party remotes are excluded wholesale: opencode, wells-fargo-task-2, and forage-jpmc-swe-task-1, -2, -3.",
+  "projects": [
+    {
+      "id": "vkeys",
+      "name": "vkeys",
+      "repo": "kcpatt27/vkeys",
+      "pypi": "",
+      "npm": "",
+      "tier": "published",
+      "why": "Case study; public repo with release v0.1.0."
+    },
+    {
+      "id": "fixture-cad",
+      "name": "Fixture",
+      "repo": "kcpatt27/fixture-cad",
+      "pypi": "fixture-cad",
+      "npm": "",
+      "tier": "published",
+      "why": "Case study; public repo, GitHub release v0.2.0, PyPI 0.2.0."
+    },
+    {
+      "id": "living-state-machine",
+      "name": "Living State Machine",
+      "repo": "kcpatt27/living-state-machine",
+      "pypi": "",
+      "npm": "",
+      "tier": "published",
+      "why": "Case study; public repo with no releases or tags."
+    },
+    {
+      "id": "mcp-weight",
+      "name": "mcp-weight",
+      "repo": "kcpatt27/mcp-weight",
+      "pypi": "",
+      "npm": "mcp-weight",
+      "tier": "published",
+      "why": "Case study; public repo, GitHub release v0.2.0, npm 0.2.3."
+    },
+    {
+      "id": "eyewright",
+      "name": "eyewright",
+      "repo": "eyewright/eyewright",
+      "pypi": "eyewright",
+      "npm": "",
+      "tier": "published",
+      "why": "Case study; public repo under the eyewright org, PyPI 0.4.1."
+    },
+    {
+      "id": "ai-security-layer",
+      "name": "aiSL (AI Security Layer)",
+      "repo": "rflabs-ai/aisl",
+      "pypi": "",
+      "npm": "@kcpatt27/aisl",
+      "tier": "published",
+      "why": "Timeline record; public repo under rflabs-ai, npm 0.1.2."
+    },
+    {
+      "id": "sqwease",
+      "name": "SQWease",
+      "repo": "kcpatt27/sqwease",
+      "pypi": "",
+      "npm": "",
+      "tier": "watch",
+      "why": "Public repo kcpatt27/sqwease with a live site at kcpatt27.github.io/sqwease and an entry in metadata/portfolio-overlay.json; no portfolio record or package yet."
+    },
+    {
+      "id": "allsoft",
+      "name": "allSoft",
+      "repo": "",
+      "pypi": "",
+      "npm": "",
+      "tier": "ignore",
+      "why": "Archived record with no repo or package to query."
+    },
+    {
+      "id": "global-info-portal",
+      "name": "Global Information Portal",
+      "repo": "kcpatt27/global-info-portal",
+      "pypi": "",
+      "npm": "",
+      "tier": "ignore",
+      "why": "Noindex archive case study; the repo has no releases or tags."
+    },
+    {
+      "id": "memvid-mcp",
+      "name": "MemVid MCP",
+      "repo": "kcpatt27/memvid-mcp",
+      "pypi": "",
+      "npm": "",
+      "tier": "ignore",
+      "why": "Noindex archive case study; the repo is archived and its last release is v1.2.0-final."
+    }
+  ]
+}
