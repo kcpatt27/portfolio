@@ -96,36 +96,13 @@ npx tsx scripts/sync-issues.ts              # apply, then write the ledger
 
 `--report <path>` and `--ledger <path>` override the defaults.
 
-## Ledger persistence by the future workflow (unresolved)
+## Ledger persistence
 
-The workflow does not exist yet. The detection branch owns wiring it. Whatever
-that workflow does, it must commit `metadata/state/sync-ledger.json` back to a
-branch that the next run reads, or the next run cannot find the issue numbers
-it created.
+`detect.yml` persists state on the `status/sync` branch:
 
-If the ledger is not persisted, every run creates a fresh set of issues. That
-is the failure mode to design against. Dedupe is ledger-only, so issue search
-cannot recover from a lost ledger.
+1. Restore `metadata/state/sync-ledger.json`, `detect-state.json`, and `github-cache.json` from `status/sync` when the branch exists.
+2. Run detection and issue sync.
+3. Commit only those three state files to `status/sync`, creating the branch on the first run.
+4. Fail the job if the push fails, so an issue is never created without a durable ledger record.
 
-Options considered:
-
-1. Commit the ledger to `main` from the workflow with `contents: write`. Simple
-   and always current, but it bypasses the review gate that `status/facts` was
-   built to preserve.
-2. Commit the ledger to `status/facts` next to the refreshed facts. This reuses
-   the existing push path and the human merge gate. Risk: the refresh job
-   force-pushes `status/facts` from `main` each week, so a ledger commit that
-   is not merged before the next refresh is discarded.
-3. Commit the ledger to a dedicated `status/sync` branch and have the next run
-   read that branch. This isolates the ledger from the facts force-push, at the
-   cost of a second automation branch to merge and clean up.
-
-Recommendation, pending the detection branch: option 3, because the ledger is
-the only dedupe state and a force-push must not be able to erase it. The
-workflow should check out `status/sync` (creating it from `main` on first run),
-run the sync, commit the ledger if it changed, and push. If the push fails, the
-job must fail loudly before creating issues, otherwise the created issues have
-no durable record.
-
-Until that is wired, run the script by hand from a checkout that already has
-the ledger, and commit the ledger change with the issue work.
+`status/sync` is separate from `status/facts` because the weekly refresh force-pushes the facts branch. A ledger committed there would be discarded.

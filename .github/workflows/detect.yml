@@ -1,0 +1,101 @@
+# Detect project changes on a schedule and keep one digest issue in step.
+#
+# State lives on the `status/sync` branch, not on main:
+#   metadata/state/sync-ledger.json   issue dedupe and close state
+#   metadata/state/detect-state.json  watch-project baseline
+#   metadata/state/github-cache.json  ETag cache
+#
+# The state branch is separate on purpose. `status/facts` is force-pushed by the
+# weekly refresh, so a ledger committed there would be discarded.
+
+name: detect-projects
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: detect-projects
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Restore sync state
+        run: |
+          set -euo pipefail
+          mkdir -p metadata/state
+          if git ls-remote --exit-code --heads origin status/sync >/dev/null 2>&1; then
+            git fetch --depth=1 origin status/sync
+            for f in metadata/state/sync-ledger.json metadata/state/detect-state.json metadata/state/github-cache.json; do
+              if git cat-file -e "FETCH_HEAD:$f" 2>/dev/null; then
+                git show "FETCH_HEAD:$f" > "$f"
+              fi
+            done
+          fi
+      - name: Detect project changes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run detect
+      - name: Sync issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync:issues
+      - name: Persist sync state
+        run: |
+          set -euo pipefail
+          cp metadata/state/sync-ledger.json "$RUNNER_TEMP/sync-ledger.json"
+          for f in detect-state.json github-cache.json; do
+            if [ -f "metadata/state/$f" ]; then
+              cp "metadata/state/$f" "$RUNNER_TEMP/$f"
+            fi
+          done
+
+          state="$RUNNER_TEMP/state"
+          if git ls-remote --exit-code --heads origin status/sync >/dev/null 2>&1; then
+            git fetch --depth=1 origin status/sync
+            git worktree add --detach "$state" FETCH_HEAD
+          else
+            git worktree add --detach "$state" HEAD
+            git -C "$state" checkout --orphan status/sync
+            git -C "$state" rm -rf .
+          fi
+
+          mkdir -p "$state/metadata/state"
+          cp "$RUNNER_TEMP/sync-ledger.json" "$state/metadata/state/sync-ledger.json"
+          for f in detect-state.json github-cache.json; do
+            if [ -f "$RUNNER_TEMP/$f" ]; then
+              cp "$RUNNER_TEMP/$f" "$state/metadata/state/$f"
+            fi
+          done
+
+          git -C "$state" add -f metadata/state/sync-ledger.json
+          if [ -f "$state/metadata/state/detect-state.json" ]; then
+            git -C "$state" add -f metadata/state/detect-state.json
+          fi
+          if [ -f "$state/metadata/state/github-cache.json" ]; then
+            git -C "$state" add -f metadata/state/github-cache.json
+          fi
+          if git -C "$state" diff --cached --quiet; then
+            echo "No sync state changes."
+            exit 0
+          fi
+
+          git -C "$state" \
+            -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore: update sync state"
+          git -C "$state" push origin HEAD:status/sync
