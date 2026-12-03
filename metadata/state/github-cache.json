@@ -1,7 +1,7 @@
 {
   "https://api.github.com/repos/kcpatt27/vkeys": {
-    "etag": "W/\"1dc0df9e0060fb0e8ea99cc5df6b4e2fde90498f87e10205030886ff7a9b7b5c\"",
-    "fetchedAt": "2026-12-03T21:41:11.340Z",
+    "etag": "W/\"a165e361a3af0e04da1b4594f6838fcd49578a49140d01125e257f1ebbdeb33b\"",
+    "fetchedAt": "2026-12-03T21:42:51.778Z",
     "data": {
       "id": 1437790028,
       "node_id": "R_kgDOVbLvTA",
@@ -129,8 +129,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/vkeys/releases/latest": {
-    "etag": "W/\"0ffb5766d6bd8363b3c06ac1fdd577cfee261bf2bd5ec85c7eef6b74769b0fdb\"",
-    "fetchedAt": "2026-12-03T21:41:11.473Z",
+    "etag": "W/\"c48d17b05bdc4f9ffcda716766410c5df7522daace1d385c7c3b0dfa4f763716\"",
+    "fetchedAt": "2026-12-03T21:42:51.923Z",
     "data": {
       "url": "https://api.github.com/repos/kcpatt27/vkeys/releases/442205615",
       "assets_url": "https://api.github.com/repos/kcpatt27/vkeys/releases/442205615/assets",
@@ -608,8 +608,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/vkeys/tags?per_page=1": {
-    "etag": "W/\"a6b5e10b90578e59b16c9e1a65c53ba1ee3180496caa7b2767d62b1be26529c3\"",
-    "fetchedAt": "2026-12-03T21:41:11.681Z",
+    "etag": "W/\"7449542db22e46def29f54860c0ec69fe7dede22153305b78378d3a705275a7d\"",
+    "fetchedAt": "2026-12-03T21:42:52.139Z",
     "data": [
       {
         "name": "v0.1.0",
@@ -624,8 +624,8 @@
     ]
   },
   "https://api.github.com/repos/kcpatt27/fixture-cad": {
-    "etag": "W/\"23947da141b793503a14f68b849120302ab1e770d82c59969810c77c10fa0969\"",
-    "fetchedAt": "2026-12-03T21:41:11.970Z",
+    "etag": "W/\"e3fd3865060556da92dad8411506f5e01d8c7db62dcbf0c640a024b6348fa27e\"",
+    "fetchedAt": "2026-12-03T21:42:52.404Z",
     "data": {
       "id": 1444203296,
       "node_id": "R_kgDOVhTLIA",
@@ -763,8 +763,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/fixture-cad/releases/latest": {
-    "etag": "W/\"e04fe5b9ca03ba4ce513dbbe4bcd26523af26fb18f4c400a016f54e6631cfcb4\"",
-    "fetchedAt": "2026-12-03T21:41:12.113Z",
+    "etag": "W/\"c57d8ce0f06f8079e433530ab61c61cb7ebc2e61432ed86848167b20d41d598a\"",
+    "fetchedAt": "2026-12-03T21:42:52.532Z",
     "data": {
       "url": "https://api.github.com/repos/kcpatt27/fixture-cad/releases/436664589",
       "assets_url": "https://api.github.com/repos/kcpatt27/fixture-cad/releases/436664589/assets",
@@ -846,8 +846,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/fixture-cad/tags?per_page=1": {
-    "etag": "W/\"9c9d82d9decac2d4724f277a935c11daa3099d473d0788a909dd382e2692cb55\"",
-    "fetchedAt": "2026-12-03T21:41:12.284Z",
+    "etag": "W/\"072cac92a0bebe210fa2d05a3c1384bb44eb337267ee7cc257847ff9629eb277\"",
+    "fetchedAt": "2026-12-03T21:42:52.750Z",
     "data": [
       {
         "name": "v0.2.0",
@@ -1023,8 +1023,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/living-state-machine": {
-    "etag": "W/\"9756299c6a45f90ccfb762b29f8f971b7169e9f3764ecfcc9a05cf6a97da71ea\"",
-    "fetchedAt": "2026-12-03T21:41:12.634Z",
+    "etag": "W/\"bd59741efa3b5d939e62ba7df99da0d3d22b64fecc7082e482f3d05412aa73bf\"",
+    "fetchedAt": "2026-12-03T21:42:53.114Z",
     "data": {
       "id": 1262396752,
       "node_id": "R_kgDOSz6lUA",
@@ -1146,13 +1146,13 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/living-state-machine/tags?per_page=1": {
-    "etag": "\"141088e2ff4060a753bed09cfbdafebf301102fb7458b0bb9b240b58f864da63\"",
-    "fetchedAt": "2026-12-03T21:41:13.097Z",
+    "etag": "\"c6430af92f0165fe4e0fece25528535d1d85d197062723227e4ba94c3f898a41\"",
+    "fetchedAt": "2026-12-03T21:42:53.623Z",
     "data": []
   },
   "https://api.github.com/repos/kcpatt27/mcp-weight": {
-    "etag": "W/\"6b6ed81a4dbb549d8e2c3a3612ed5cff4948e32bb4db8a3e07600e352ea56e63\"",
-    "fetchedAt": "2026-12-03T21:41:13.489Z",
+    "etag": "W/\"b3f8d23bb675016120a19ec8617df1b6c730adc9197f7158f6326b6527c779d1\"",
+    "fetchedAt": "2026-12-03T21:42:53.973Z",
     "data": {
       "id": 1411969367,
       "node_id": "R_kgDOVCjxVw",
@@ -1274,8 +1274,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/mcp-weight/releases/latest": {
-    "etag": "W/\"d4f3a3b488bedaa89b20e7edc782001931d837313125b921697d85e30c65e6de\"",
-    "fetchedAt": "2026-12-03T21:41:13.625Z",
+    "etag": "W/\"cc99f12ca5953ebb08de2cd39f2d591977de735ea150b8ff5c9d29bb9af94a21\"",
+    "fetchedAt": "2026-12-03T21:42:54.108Z",
     "data": {
       "url": "https://api.github.com/repos/kcpatt27/mcp-weight/releases/408425751",
       "assets_url": "https://api.github.com/repos/kcpatt27/mcp-weight/releases/408425751/assets",
@@ -1320,8 +1320,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/mcp-weight/tags?per_page=1": {
-    "etag": "W/\"24f76a8fbada3b8c6abf795e5e1f7ca7331e2e0035f3b37b6cf17a48438c9c44\"",
-    "fetchedAt": "2026-12-03T21:41:13.823Z",
+    "etag": "W/\"9170ea7425afef472e10c0fdccb45e47c6a9af8074202741bae94b5cd0dc7c54\"",
+    "fetchedAt": "2026-12-03T21:42:54.390Z",
     "data": [
       {
         "name": "v0.2.3",
@@ -1336,8 +1336,8 @@
     ]
   },
   "https://api.github.com/repos/eyewright/eyewright": {
-    "etag": "W/\"ef76fbdae99ffa7945c89935b685d1dc022c653236b719d1535da24963cca826\"",
-    "fetchedAt": "2026-12-03T21:41:14.333Z",
+    "etag": "W/\"472d6e485b36571f6a7e1b90a40ee394ad887298d1818ef01ecb2cab7706b10d\"",
+    "fetchedAt": "2026-12-03T21:42:55.078Z",
     "data": {
       "id": 1412463342,
       "node_id": "R_kgDOVDB67g",
@@ -1488,8 +1488,8 @@
     }
   },
   "https://api.github.com/repos/eyewright/eyewright/releases/latest": {
-    "etag": "W/\"1b2918a3c95d6dbe8ce991f9a5df3efd1bc39da40ab5cd885762cf8832f2390b\"",
-    "fetchedAt": "2026-12-03T21:41:14.482Z",
+    "etag": "W/\"688631ffad7872a986ce4c218bb668e0b85645b5d52cbe65525988e130ee63f7\"",
+    "fetchedAt": "2026-12-03T21:42:55.247Z",
     "data": {
       "url": "https://api.github.com/repos/eyewright/eyewright/releases/448902035",
       "assets_url": "https://api.github.com/repos/eyewright/eyewright/releases/448902035/assets",
@@ -1534,8 +1534,8 @@
     }
   },
   "https://api.github.com/repos/eyewright/eyewright/tags?per_page=1": {
-    "etag": "W/\"9163519cd6c0520372064299f1df957a6893c7cab9372fd79be74b02ae66c1a1\"",
-    "fetchedAt": "2026-12-03T21:41:14.678Z",
+    "etag": "W/\"8c5b3684dfe40d499a1c59c35c4fd47c7dfb5af6f509f462284fda6a574be506\"",
+    "fetchedAt": "2026-12-03T21:42:55.533Z",
     "data": [
       {
         "name": "v0.4.1",
@@ -1864,8 +1864,8 @@
     }
   },
   "https://api.github.com/repos/rflabs-ai/aisl": {
-    "etag": "W/\"6bfa427883f578e63e182189fb1302b3bde7afd952b954bc1649ee712bc64034\"",
-    "fetchedAt": "2026-12-03T21:41:15.006Z",
+    "etag": "W/\"bc5aed250c5050c2b7c616d337ed6b4256e3405fc4429b142d7acaceb012d5ff\"",
+    "fetchedAt": "2026-12-03T21:42:55.896Z",
     "data": {
       "id": 1441917744,
       "node_id": "R_kgDOVfHrMA",
@@ -2021,8 +2021,8 @@
     }
   },
   "https://api.github.com/repos/rflabs-ai/aisl/releases/latest": {
-    "etag": "W/\"e0d18ad53bc46e37ff2d3146a955b0c2a9080ce8ddc778ec1e932336d5dfbc98\"",
-    "fetchedAt": "2026-12-03T21:41:15.159Z",
+    "etag": "W/\"6fa292cfe9f0463c347d35090ea3af651dcaaf4bc6d405cc795f3a23414783c5\"",
+    "fetchedAt": "2026-12-03T21:42:56.021Z",
     "data": {
       "url": "https://api.github.com/repos/rflabs-ai/aisl/releases/468301718",
       "assets_url": "https://api.github.com/repos/rflabs-ai/aisl/releases/468301718/assets",
@@ -2067,8 +2067,8 @@
     }
   },
   "https://api.github.com/repos/rflabs-ai/aisl/tags?per_page=1": {
-    "etag": "W/\"65d8751187e87e29ab818da52282bcc442572e2d410910f3b59661c8fecb1b03\"",
-    "fetchedAt": "2026-12-03T21:41:15.369Z",
+    "etag": "W/\"45e3ae776490e05abe9aa9e8317847e5c059c4a15e5f57be9754b23c89e1f2d6\"",
+    "fetchedAt": "2026-12-03T21:42:56.237Z",
     "data": [
       {
         "name": "v0.2.0",
@@ -2083,8 +2083,8 @@
     ]
   },
   "https://api.github.com/repos/kcpatt27/sqwease": {
-    "etag": "W/\"b2f820a1c3dbbcccfcb48385194333fe8d3b4c7347385fd4dc9d1bcbef0bbe88\"",
-    "fetchedAt": "2026-12-03T21:41:16.114Z",
+    "etag": "W/\"a5d563dc6b97125e5e0edb9ac428ae00444b2fef04893fffa5c160b9700d3053\"",
+    "fetchedAt": "2026-12-03T21:42:56.735Z",
     "data": {
       "id": 1147332618,
       "node_id": "R_kgDORGLoCg",
@@ -2200,8 +2200,8 @@
     }
   },
   "https://api.github.com/repos/kcpatt27/sqwease/tags?per_page=1": {
-    "etag": "\"141088e2ff4060a753bed09cfbdafebf301102fb7458b0bb9b240b58f864da63\"",
-    "fetchedAt": "2026-12-03T21:41:16.522Z",
+    "etag": "\"c6430af92f0165fe4e0fece25528535d1d85d197062723227e4ba94c3f898a41\"",
+    "fetchedAt": "2026-12-03T21:42:57.210Z",
     "data": []
   }
 }
