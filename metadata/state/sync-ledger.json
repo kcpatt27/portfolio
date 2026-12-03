@@ -4,18 +4,9 @@
       "issue": 2,
       "pr": null,
       "branch": "status/facts",
-      "state": "open",
+      "state": "closed",
       "firstSeen": "2026-12-03T19:36:05.485Z",
       "lastSeen": "2026-12-03T21:41:17.117Z",
-      "resolvedBy": null
-    },
-    "ai-security-layer:release:v0.2.0": {
-      "issue": 4,
-      "pr": null,
-      "branch": "status/facts",
-      "state": "resolving",
-      "firstSeen": "2026-12-03T21:38:37.948Z",
-      "lastSeen": "2026-12-03T21:38:37.948Z",
       "resolvedBy": null
     }
   }
