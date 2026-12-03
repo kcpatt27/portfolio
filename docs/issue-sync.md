@@ -101,9 +101,10 @@ npx tsx scripts/sync-issues.ts              # apply, then write the ledger
 
 `detect.yml` persists state on the `status/sync` branch:
 
-1. Restore `metadata/state/sync-ledger.json`, `detect-state.json`, and `github-cache.json` from `status/sync` when the branch exists.
+1. Restore `metadata/state/sync-ledger.json` and `detect-state.json` from `status/sync` when the branch exists.
 2. Run detection and issue sync.
-3. Commit only those three state files to `status/sync`, creating the branch on the first run.
+3. Commit only those two state files to `status/sync`, creating the branch on the first run. The ETag cache stays local and is not persisted.
 4. Fail the job if the push fails, so an issue is never created without a durable ledger record.
 
 `status/sync` is separate from `status/facts` because the weekly refresh force-pushes the facts branch. A ledger committed there would be discarded.
+
