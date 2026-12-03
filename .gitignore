@@ -43,3 +43,7 @@ node_modules/
 
 # local helper scripts
 build/
+
+# Detection runtime output (generated, not source)
+metadata/state/
+metadata/sync-report.json

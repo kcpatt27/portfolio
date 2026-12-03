@@ -5,6 +5,8 @@
         "render": "tsx scripts/render.ts",
         "check:render": "tsx scripts/render.ts --check",
         "refresh": "tsx scripts/refresh-status.ts && tsx scripts/render.ts",
+        "detect": "tsx scripts/detect.ts",
+        "test:detect": "tsx scripts/detect.ts --self-test && tsx --test scripts/lib/detect-core.test.ts",
         "sync": "tsx scripts/sync-from-shared-docs.ts",
         "prebuild": "tsx scripts/render.ts && tsx scripts/sync-from-shared-docs.ts && tsx scripts/check-publish.ts",
         "symlink-docs": "tsx scripts/symlink-project-docs.ts",
