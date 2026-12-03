@@ -111,18 +111,18 @@
     </article>
     <article class="resume-entry">
       <div class="resume-entry-head">
-        <h3>AI Security Layer (AISL)</h3>
-        <span>TypeScript, Node, Postgres, Ed25519 - private</span>
+        <h3><a href="https://github.com/rflabs-ai/aisl">AI Security Layer (aiSL)</a></h3>
+        <span>TypeScript, Node, Postgres, Ed25519 - public</span>
       </div>
       <ul>
         <li>Built a capability-gated execution layer for AI agents where the model cannot grant itself authority: policy evaluation, taint tracking, egress DLP, and a signed hash-chained audit log.</li>
-        <li>Documented it as a spec: 39 security claims, 32 ADRs, 716 tests, and a 12-case adversarial corpus, with the gaps named in the README.</li>
+        <li>Documented it as a spec: 46 security claims, 45 ADRs, 879 tests, and a 12-case adversarial corpus, with the gaps named in the README. Published to npm as @kcpatt27/aisl.</li>
       </ul>
     </article>
     <article class="resume-entry">
       <div class="resume-entry-head">
         <h3>allSoft</h3>
-        <span>Python, PX4 SITL, Gazebo, Docker, MAVSDK - private</span>
+        <span>Python, PX4 SITL, Gazebo, Docker, MAVSDK - archived</span>
       </div>
       <ul>
         <li>Built a YAML-driven simulation-in-the-loop harness: PX4 SITL + Gazebo in Docker, MAVSDK missions, JSON/SQLite artifacts for regression comparison, and a live/dry-run split; 4/4 reference scenarios pass live.</li>
@@ -157,7 +157,7 @@
 
   <section class="resume-section">
     <h2>Additional work</h2>
-    <p>Also published eyewright (PyPI), a local decision engine that reached 88.9% acted accuracy at 22.5% coverage across a 2,000-decision replay, and mcp-weight (npm), a CLI that measures MCP tool-schema context cost across six clients (517 downloads in its first month).</p>
+    <p>Also published eyewright (PyPI), a local decision engine that reached 88.9% acted accuracy at 22.5% coverage on a 600-case frozen holdout, and mcp-weight (npm), a CLI that measures MCP tool-schema context cost across six clients (over 1,000 downloads to date).</p>
     <p>Maintains append-only ADR logs: 241 decisions across 19 projects, including policy-gated auto-merge, an identity reversal from deferred to OIDC/MFA, and a licensing-driven rejection of a hosted music model.</p>
   </section>
 </main>
