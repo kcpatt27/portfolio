@@ -48,3 +48,6 @@ build/
 metadata/state/detect-state.json
 metadata/state/github-cache.json
 metadata/sync-report.json
+
+# Private keys (never commit)
+*.pem
