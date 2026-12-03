@@ -1,15 +1,17 @@
 # Weekly fact refresh.
 #
-# There is no pull request step here on purpose. The repo setting "Allow GitHub
-# Actions to create and approve pull requests" is off, so `gh pr create` fails
-# after the branch has already been pushed: the refresh landed on a branch and
-# nobody was told. Turning the setting on would let any workflow open and
-# approve its own pull request, which is a wider grant than this job needs.
+# The repo setting "Allow GitHub Actions to create and approve pull requests"
+# stays off. `GITHUB_TOKEN` cannot open a PR, so the job has two paths:
 #
-# Instead the job force-pushes the automation branch `status/facts` and keeps
-# exactly one open issue, "chore: portfolio facts refresh", whose body carries
-# the compare URL, the run URL, the diff stat, and the field diff. A human
-# reviews and merges; the push to main deploys the site.
+# - With APP_ID and APP_PRIVATE_KEY set, mint a GitHub App installation token
+#   and open or update one pull request from status/facts. The App has
+#   pull_requests: write on this repo only; the setting remains off.
+# - Without those credentials, keep the Phase 0 fallback: push status/facts and
+#   open or update one issue with the compare URL, run URL, diff stat, and
+#   field diff.
+#
+# Both paths push the branch before they notify, so a notification failure
+# leaves the refreshed branch on the remote. A human reviews and merges.
 
 name: refresh-status
 
@@ -72,8 +74,29 @@ jobs:
             git push origin HEAD:status/facts
           fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
-      - name: Open or update the tracking issue
-        if: steps.push.outputs.changed == 'true'
+      # The branch is already pushed. Everything below is notification only.
+      - name: Check for GitHub App credentials
+        id: app-check
+        env:
+          APP_ID: ${{ vars.APP_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+        run: |
+          if [ -n "$APP_ID" ] && [ -n "$APP_PRIVATE_KEY" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Mint GitHub App token
+        id: app-token
+        if: steps.app-check.outputs.enabled == 'true'
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ vars.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: kcpatt27
+          repositories: portfolio
+      - name: Open or update the tracking issue (Phase 0 fallback)
+        if: steps.push.outputs.changed == 'true' && steps.app-check.outputs.enabled != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -96,4 +119,41 @@ jobs:
             echo "The refreshed branch is still on the remote."
             echo "Compare: $compare"
             exit "$status"
+          fi
+      - name: Open or update the facts pull request
+        if: steps.push.outputs.changed == 'true' && steps.app-check.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -uo pipefail
+          number="$(gh pr list --head status/facts --state open --json number --jq '.[0].number // empty')"
+          status=0
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file "$RUNNER_TEMP/facts-issue.md" || status=$?
+          else
+            gh pr create --base main --head status/facts \
+              --title "chore: refresh project facts" \
+              --body-file "$RUNNER_TEMP/facts-issue.md" || status=$?
+          fi
+          if [ "$status" -ne 0 ]; then
+            echo "::error::Branch status/facts was pushed, but creating or updating the pull request failed."
+            echo "Compare: https://github.com/kcpatt27/portfolio/compare/main...status/facts?expand=1"
+            exit "$status"
+          fi
+      - name: Open a fallback issue if the pull request fails
+        if: failure() && steps.push.outputs.changed == 'true' && steps.app-check.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          compare="https://github.com/kcpatt27/portfolio/compare/main...status/facts?expand=1"
+          body="$(cat "$RUNNER_TEMP/facts-issue.md" 2>/dev/null || true)"
+          body="$(printf '%s\n\nPull request creation failed. Compare: %s\n' "$body" "$compare")"
+          number="$(gh issue list --state open --limit 200 \
+            --json number,title \
+            --jq '[.[] | select(.title == "chore: portfolio facts refresh")][0].number // empty')"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body "$body"
+          else
+            gh issue create --title "chore: portfolio facts refresh" --body "$body"
           fi
