@@ -64,7 +64,7 @@ shared-docs/<project>/summary-for-career.md   (frontmatter: publish, commercial,
         └─ scripts/check-publish.ts --scan-output → re-check the copied output
 ```
 
-`metadata/projects.json` is the live fact sheet: repository visibility, latest release, package versions, and npm downloads. `refresh-status.ts` updates it from GitHub, PyPI, and npm; the weekly `refresh.yml` workflow runs it and opens a pull request. `render.ts` substitutes those facts into timeline entries and marked spans, so status and version text do not drift by hand.
+`metadata/projects.json` is the live fact sheet: repository visibility, latest release, package versions, and npm downloads. `refresh-status.ts` updates it from GitHub, PyPI, and npm; the weekly `refresh.yml` workflow runs it, pushes the `status/facts` branch, and keeps one open issue pointing at the compare URL. `render.ts` substitutes those facts into timeline entries and marked spans, so status and version text do not drift by hand.
 
 `metadata/portfolio-overlay.json` holds presentation-only fields (description, local path, technologies, live URL) so shared-docs stays the evidence source. `metadata/projects.config.json` is generated and committed so CI and deploys have a stable config.
 
@@ -86,7 +86,7 @@ The pipeline is intentionally copy-based, not symlink-based. Earlier symlinks br
 - `.github/workflows/ci.yml` - on push/PR: install, render check, publish gate, build, HTML validation, local links.
 - `.github/workflows/pages.yml` - on push to `main`: upload the repository root as the Pages artifact, deploy with `actions/deploy-pages`.
 - `.github/workflows/smoke.yml` - scheduled live check of the deployed site.
-- `.github/workflows/refresh.yml` - weekly fact refresh from GitHub, PyPI, and npm; opens a pull request.
+- `.github/workflows/refresh.yml` - weekly fact refresh from GitHub, PyPI, and npm; pushes `status/facts` and updates the tracking issue.
 
 Pages must stay on the Actions source. The legacy branch builder repeatedly cancelled its own deployments on this repository.
 

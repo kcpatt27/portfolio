@@ -1,8 +1,9 @@
 // scripts/refresh-status.ts
 // Refreshes project facts in metadata/projects.json from GitHub, PyPI, and npm.
-// Run by the weekly refresh-status workflow, which opens a pull request with the
-// diff. Status and version are derived, never invented: a manual
-// statusOverride wins, otherwise repository visibility decides.
+// Run by the weekly refresh-status workflow, which pushes the status/facts
+// branch and updates the tracking issue with the diff. Status and version are
+// derived, never invented: a manual statusOverride wins, otherwise repository
+// visibility decides.
 //
 // Run locally with: npm run refresh
 

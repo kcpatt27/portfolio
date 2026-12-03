@@ -63,7 +63,7 @@ Roadmap, PRD, and specification files are never published. If a forbidden headin
 
 ## Deploy
 
-`.github/workflows/pages.yml` uploads the repository root as the Pages artifact and deploys it on every push to `main`. `.github/workflows/ci.yml` runs the publish gate, build, HTML validation, and local link check on pushes and pull requests. `smoke.yml` checks the live site on a schedule. `refresh.yml` refreshes project facts weekly and opens a pull request for review.
+`.github/workflows/pages.yml` uploads the repository root as the Pages artifact and deploys it on every push to `main`. `.github/workflows/ci.yml` runs the publish gate, build, HTML validation, and local link check on pushes and pull requests. `smoke.yml` checks the live site on a schedule. `refresh.yml` refreshes project facts weekly, pushes the `status/facts` branch, and updates the `chore: portfolio facts refresh` issue with the compare URL for review.
 
 Pages source is the Actions workflow, not a branch. Do not switch it back to the legacy builder; that path cancels its own deploys.
 

@@ -1,3 +1,16 @@
+# Weekly fact refresh.
+#
+# There is no pull request step here on purpose. The repo setting "Allow GitHub
+# Actions to create and approve pull requests" is off, so `gh pr create` fails
+# after the branch has already been pushed: the refresh landed on a branch and
+# nobody was told. Turning the setting on would let any workflow open and
+# approve its own pull request, which is a wider grant than this job needs.
+#
+# Instead the job force-pushes the automation branch `status/facts` and keeps
+# exactly one open issue, "chore: portfolio facts refresh", whose body carries
+# the compare URL, the run URL, the diff stat, and the field diff. A human
+# reviews and merges; the push to main deploys the site.
+
 name: refresh-status
 
 on:
@@ -7,13 +20,20 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
+
+concurrency:
+  group: refresh-facts
+  cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -25,24 +45,55 @@ jobs:
         run: npm run refresh
       - name: Verify the rendered site
         run: npm run check:static
-      - name: Open a pull request
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit and push the refreshed facts
+        id: push
         run: |
-          if git diff --quiet; then
-            echo "No fact changes."
-            exit 0
-          fi
-          branch="status/refresh"
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$branch"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No fact changes; nothing to push."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Build the issue body from HEAD (old facts) and the working tree (new
+          # facts) before committing, so the diff is still visible.
+          node scripts/facts-report.mjs > "$RUNNER_TEMP/facts-issue.md"
+          git checkout -B status/facts
           git add -A
           git commit -m "chore: refresh project facts"
-          # Automation-owned branch: force keeps one open PR per cycle instead of a stack.
-          git push --force origin "$branch"
-          if [ -z "$(gh pr list --head "$branch" --json number --jq '.[0].number // empty')" ]; then
-            gh pr create --base main --head "$branch" \
-              --title "chore: refresh project facts" \
-              --body "Automated refresh of repository visibility, release, package version, and npm download facts. Review the diff; merge to redeploy the site."
+          # checkout has no tracking ref for status/facts, so a bare
+          # --force-with-lease would reject as stale. Pin the lease to the sha
+          # the remote reports right now instead.
+          remote_sha="$(git ls-remote --heads origin status/facts | awk '{print $1}')"
+          if [ -n "$remote_sha" ]; then
+            git push --force-with-lease=status/facts:"$remote_sha" origin HEAD:status/facts
+          else
+            git push origin HEAD:status/facts
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Open or update the tracking issue
+        if: steps.push.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -uo pipefail
+          compare="https://github.com/kcpatt27/portfolio/compare/main...status/facts?expand=1"
+          echo "Compare: $compare"
+          number="$(gh issue list --state open --limit 200 \
+            --json number,title \
+            --jq '[.[] | select(.title == "chore: portfolio facts refresh")][0].number // empty')"
+          status=0
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/facts-issue.md" || status=$?
+          else
+            gh issue create --title "chore: portfolio facts refresh" \
+              --body-file "$RUNNER_TEMP/facts-issue.md" || status=$?
+          fi
+          if [ "$status" -ne 0 ]; then
+            echo "::error::Branch status/facts was pushed, but creating or updating the issue failed."
+            echo "The refreshed branch is still on the remote."
+            echo "Compare: $compare"
+            exit "$status"
           fi
