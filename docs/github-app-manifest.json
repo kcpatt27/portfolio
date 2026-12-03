@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-refresh",
+  "description": "Facts refresh and issue/PR automation for the portfolio site.",
+  "url": "https://github.com/kcpatt27/portfolio",
+  "redirect_url": "https://github.com/kcpatt27/portfolio",
+  "public": false,
+  "default_permissions": {
+    "contents": "write",
+    "issues": "write",
+    "pull_requests": "write",
+    "metadata": "read"
+  },
+  "default_events": []
+}
