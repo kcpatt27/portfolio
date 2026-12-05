@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T13:27:43.865Z",
+  "updatedAt": "2026-12-05T15:41:44.311Z",
   "projects": {
     "vkeys": {
       "repo": "kcpatt27/vkeys",
@@ -60,7 +60,7 @@
       "tag": "v0.2.0",
       "pypiVersion": "",
       "npmVersion": "0.2.0",
-      "npmDownloadsAllTime": 726
+      "npmDownloadsAllTime": 747
     },
     "sqwease": {
       "repo": "kcpatt27/sqwease",
