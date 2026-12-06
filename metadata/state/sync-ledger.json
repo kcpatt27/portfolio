@@ -8,6 +8,15 @@
       "firstSeen": "2026-12-03T19:36:05.485Z",
       "lastSeen": "2026-12-03T21:42:57.658Z",
       "resolvedBy": null
+    },
+    "ai-security-layer:release:v0.3.0": {
+      "issue": 5,
+      "pr": null,
+      "branch": "status/facts",
+      "state": "open",
+      "firstSeen": "2026-12-06T20:36:23.168Z",
+      "lastSeen": "2026-12-06T20:36:23.168Z",
+      "resolvedBy": null
     }
   }
 }
