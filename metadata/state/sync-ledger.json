@@ -4,7 +4,7 @@
       "issue": 2,
       "pr": null,
       "branch": "status/facts",
-      "state": "open",
+      "state": "resolving",
       "firstSeen": "2026-12-03T19:36:05.485Z",
       "lastSeen": "2026-12-03T21:42:57.658Z",
       "resolvedBy": null
@@ -16,6 +16,15 @@
       "state": "open",
       "firstSeen": "2026-12-06T20:36:23.168Z",
       "lastSeen": "2026-12-06T20:36:23.168Z",
+      "resolvedBy": null
+    },
+    "digest:2026-W50": {
+      "issue": 6,
+      "pr": null,
+      "branch": "status/facts",
+      "state": "open",
+      "firstSeen": "2026-12-07T08:21:02.590Z",
+      "lastSeen": "2026-12-07T08:21:02.590Z",
       "resolvedBy": null
     }
   }
