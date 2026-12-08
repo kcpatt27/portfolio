@@ -65,8 +65,8 @@
       "release": "v0.2.0",
       "pypiVersion": "",
       "npmVersion": "0.2.3",
-      "npmDownloadsAllTime": 1076,
-      "checked": "2026-12-03"
+      "npmDownloadsAllTime": 1103,
+      "checked": "2026-12-08"
     },
     {
       "id": "eyewright",
@@ -94,13 +94,13 @@
       "statusOverride": "Published",
       "status": "Published",
       "statusNote": "",
-      "version": "v0.2.0",
+      "version": "v0.3.0",
       "visibility": "public",
-      "release": "v0.2.0",
+      "release": "v0.3.0",
       "pypiVersion": "",
-      "npmVersion": "0.2.0",
-      "npmDownloadsAllTime": 583,
-      "checked": "2026-12-03"
+      "npmVersion": "0.3.0",
+      "npmDownloadsAllTime": 778,
+      "checked": "2026-12-08"
     },
     {
       "id": "allsoft",
