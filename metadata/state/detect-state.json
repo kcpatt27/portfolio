@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T11:32:07.967Z",
+  "updatedAt": "2026-12-10T03:10:46.543Z",
   "projects": {
     "vkeys": {
       "repo": "kcpatt27/vkeys",
@@ -40,7 +40,7 @@
       "tag": "v0.2.3",
       "pypiVersion": "",
       "npmVersion": "0.2.3",
-      "npmDownloadsAllTime": 1112
+      "npmDownloadsAllTime": 1144
     },
     "eyewright": {
       "repo": "eyewright/eyewright",
@@ -60,7 +60,7 @@
       "tag": "v0.3.0",
       "pypiVersion": "",
       "npmVersion": "0.3.0",
-      "npmDownloadsAllTime": 943
+      "npmDownloadsAllTime": 974
     },
     "sqwease": {
       "repo": "kcpatt27/sqwease",
