@@ -22,9 +22,18 @@
       "issue": 6,
       "pr": null,
       "branch": "status/facts",
-      "state": "open",
+      "state": "resolving",
       "firstSeen": "2026-12-07T08:21:02.590Z",
       "lastSeen": "2026-12-07T08:21:02.590Z",
+      "resolvedBy": null
+    },
+    "digest:2026-W51": {
+      "issue": 8,
+      "pr": null,
+      "branch": "status/facts",
+      "state": "open",
+      "firstSeen": "2026-12-14T14:15:54.112Z",
+      "lastSeen": "2026-12-14T14:15:54.112Z",
       "resolvedBy": null
     }
   }
