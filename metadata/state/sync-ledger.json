@@ -22,10 +22,10 @@
       "issue": 6,
       "pr": null,
       "branch": "status/facts",
-      "state": "resolving",
+      "state": "closed",
       "firstSeen": "2026-12-07T08:21:02.590Z",
       "lastSeen": "2026-12-07T08:21:02.590Z",
-      "resolvedBy": null
+      "resolvedBy": "two consecutive runs"
     },
     "digest:2026-W51": {
       "issue": 8,
