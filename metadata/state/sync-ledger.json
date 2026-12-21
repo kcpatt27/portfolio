@@ -31,10 +31,10 @@
       "issue": 8,
       "pr": null,
       "branch": "status/facts",
-      "state": "resolving",
+      "state": "closed",
       "firstSeen": "2026-12-14T14:15:54.112Z",
       "lastSeen": "2026-12-14T14:15:54.112Z",
-      "resolvedBy": null
+      "resolvedBy": "two consecutive runs"
     },
     "digest:2026-W52": {
       "issue": 9,
