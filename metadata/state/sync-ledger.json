@@ -40,10 +40,10 @@
       "issue": 9,
       "pr": null,
       "branch": "status/facts",
-      "state": "resolving",
+      "state": "closed",
       "firstSeen": "2026-12-21T05:45:41.429Z",
       "lastSeen": "2026-12-21T05:45:41.429Z",
-      "resolvedBy": null
+      "resolvedBy": "two consecutive runs"
     },
     "digest:2026-W53": {
       "issue": 10,
